@@ -1,3 +1,7 @@
+# SOLDERING RIGHT NOW
+#So, a diode snaped in half... I need to check back with design to figure out how I want to move forward.
+# Col 6 seems to be shorting with Col 1-2 I have no idea why to be honest though.
+
 import board
 import keypad
 import digitalio
@@ -73,7 +77,6 @@ iswav5Playing = False
 iswav6Playing = False
 iswav7Playing = False
 
-# 10 LEDs -> Valid indices are L[0] through L[9]
 L = [
     digitalio.DigitalInOut(board.GP10),
     digitalio.DigitalInOut(board.GP11),
@@ -105,16 +108,17 @@ playingTime = 0.2
 startTimes = {k: time.monotonic() for k in range(9, 25)}
 nWav0 = nWav1 = nWav2 = nWav3 = nWav4 = nWav5 = nWav6 = nWav7 = 0.0
 
-KeyGroups = {
-    9: 17,
-    10: 18,
-    11: 19,
-    12: 20,
-    13: 21,
-    14: 22,
-    15: 23,
-    16: 24
-}
+KeyGroups = [
+    [2, 3, 0],   
+    [0, 1, 1],    
+    [4, 7, 2],   
+    [5, 6, 3],    
+    [10, 11, 4],  
+    [9, 8, 5],    
+    [12, 13, 6],  
+    [14, 15, 7],  
+]
+
 
 KeyGroupsToLED = {
     1: 0,
@@ -183,40 +187,40 @@ while True:
         print("Raw key:", event.key_number, "Mapped SW key:", k)
 
         if Freeplay:
-            if k == 9:
+            if event.key_number == 2:
                 if not iswav0Playing:
                     L[5].value = True
                     startTimes[9] = currentTime
-            elif k == 10:
+            elif event.key_number == 0:
                 if not iswav1Playing:
                     L[0].value = True
                     startTimes[10] = currentTime
-            elif k == 11:
+            elif event.key_number == 4:
                 if not iswav2Playing:
                     L[6].value = True
                     startTimes[11] = currentTime
-            elif k == 12:
+            elif event.key_number == 5:
                 if not iswav3Playing:
                     L[1].value = True
                     startTimes[12] = currentTime
-            elif k == 13:
+            elif event.key_number == 10:
                 if not iswav4Playing:
                     L[7].value = True
                     startTimes[13] = currentTime
-            elif k == 14:
+            elif event.key_number == 9:
                 if not iswav5Playing:
                     L[2].value = True
                     startTimes[14] = currentTime
-            elif k == 15:
+            elif event.key_number == 12:
                 if not iswav6Playing:
                     L[8].value = True
                     startTimes[15] = currentTime
-            elif k == 16:
+            elif event.key_number == 14:
                 if not iswav7Playing:
                     L[3].value = True
                     startTimes[16] = currentTime
 
-            elif k == 17:
+            elif event.key_number == 3:
                 if not iswav0Playing:
                     startTimes[17] = currentTime
                     dt = max(0.001, startTimes[17] - startTimes[9])
@@ -227,7 +231,7 @@ while True:
                     L[5].value = True
                     iswav0Playing = True
                     nWav0 = currentTime
-            elif k == 18:
+            elif event.key_number == 1:
                 if not iswav1Playing:
                     startTimes[18] = currentTime
                     dt = max(0.001, startTimes[18] - startTimes[10])
@@ -238,7 +242,7 @@ while True:
                     L[0].value = True
                     iswav1Playing = True
                     nWav1 = currentTime
-            elif k == 19:
+            elif event.key_number == 7:
                 if not iswav2Playing:
                     startTimes[19] = currentTime
                     dt = max(0.001, startTimes[19] - startTimes[11])
@@ -249,7 +253,7 @@ while True:
                     L[6].value = True
                     iswav2Playing = True
                     nWav2 = currentTime
-            elif k == 20:
+            elif event.key_number == 6:
                 if not iswav3Playing:
                     startTimes[20] = currentTime
                     dt = max(0.001, startTimes[20] - startTimes[12])
@@ -260,7 +264,7 @@ while True:
                     L[1].value = True
                     iswav3Playing = True
                     nWav3 = currentTime
-            elif k == 21:
+            elif event.key_number == 11:
                 if not iswav4Playing:
                     startTimes[21] = currentTime
                     dt = max(0.001, startTimes[21] - startTimes[13])
@@ -271,7 +275,7 @@ while True:
                     L[7].value = True
                     iswav4Playing = True
                     nWav4 = currentTime
-            elif k == 22:
+            elif event.key_number == 8:
                 if not iswav5Playing:
                     startTimes[22] = currentTime
                     dt = max(0.001, startTimes[22] - startTimes[14])
@@ -282,7 +286,7 @@ while True:
                     L[2].value = True
                     iswav5Playing = True
                     nWav5 = currentTime
-            elif k == 23:
+            elif event.key_number == 13:
                 if not iswav6Playing:
                     startTimes[23] = currentTime
                     dt = max(0.001, startTimes[23] - startTimes[15])
@@ -293,7 +297,7 @@ while True:
                     L[8].value = True
                     iswav6Playing = True
                     nWav6 = currentTime
-            elif k == 24:
+            elif event.key_number == 15:
                 if not iswav7Playing:
                     startTimes[24] = currentTime
                     dt = max(0.001, startTimes[24] - startTimes[16])
@@ -305,7 +309,6 @@ while True:
                     iswav7Playing = True
                     nWav7 = currentTime
 
-    # Stop note and turn off LED after playingTime (0.2s)
     if iswav0Playing and (currentTime - nWav0 >= playingTime):
         mixer.voice[0].stop()
         L[5].value = False
@@ -338,3 +341,4 @@ while True:
         mixer.voice[0].stop()
         L[3].value = False
         iswav7Playing = False
+
