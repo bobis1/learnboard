@@ -1,7 +1,3 @@
-# SOLDERING RIGHT NOW
-#So, a diode snaped in half... I need to check back with design to figure out how I want to move forward.
-# Col 6 seems to be shorting with Col 1-2 I have no idea why to be honest though.
-
 import board
 import keypad
 import digitalio
@@ -18,16 +14,13 @@ from adafruit_midi.note_off import NoteOff
 from adafruit_midi.note_on import NoteOn
 from adafruit_midi.pitch_bend import PitchBend
 
-# I2S DAC setup
 dac = audiobusio.I2SOut(bit_clock=board.GP26, word_select=board.GP27, data=board.GP28)
 mixer = audiomixer.Mixer(voice_count=1, sample_rate=22050, channel_count=1, bits_per_sample=16, buffer_size=512)
 dac.play(mixer)
 
-# Keypad matrix pins (2 rows x 8 columns = 16 keys, numbered 0 to 15 by keypad.KeyMatrix)
 rows = [board.GP0, board.GP1]
 cols = [board.GP9, board.GP8, board.GP7, board.GP6, board.GP5, board.GP4, board.GP3, board.GP2]
 
-# Load WAV files safely (allows button/LED testing even if WAV files are missing)
 try:
     wavef0 = open("pianoC", "rb")
     wavef1 = open("pianoD", "rb")
@@ -119,7 +112,6 @@ KeyGroups = [
     [14, 15, 7],  
 ]
 
-
 KeyGroupsToLED = {
     1: 0,
     2: 1,
@@ -138,9 +130,11 @@ last_activated_led = 0
 
 L[9].value = True
 
+last_12_13_time = -10.0
+held_12_13 = set()
+
 while True:
     currentTime = time.monotonic()
-    event = matrix.events.get()
     position = encoder.position
 
     if position != enc_pos:
@@ -182,132 +176,189 @@ while True:
                 L[idx].value = False
                 led_off_times[idx] = 0
 
-    if event and event.pressed:
-        k = event.key_number + 9
-        print("Raw key:", event.key_number, "Mapped SW key:", k)
+    pressed_keys = set()
+    event = matrix.events.get()
+    if event:
+        if event.pressed:
+            pressed_keys.add(event.key_number)
+            if event.key_number in (12, 13):
+                held_12_13.add(event.key_number)
+                last_12_13_time = time.monotonic()
+            if event.key_number in (0, 8, 12, 13):
+                window_end = time.monotonic() + 0.030
+                while time.monotonic() < window_end:
+                    extra = matrix.events.get()
+                    if extra:
+                        if extra.pressed:
+                            pressed_keys.add(extra.key_number)
+                            if extra.key_number in (12, 13):
+                                held_12_13.add(extra.key_number)
+                                last_12_13_time = time.monotonic()
+                        elif extra.released and extra.key_number in (12, 13):
+                            held_12_13.discard(extra.key_number)
+                            last_12_13_time = time.monotonic()
+            else:
+                while True:
+                    extra = matrix.events.get()
+                    if not extra:
+                        break
+                    if extra.pressed:
+                        pressed_keys.add(extra.key_number)
+                        if extra.key_number in (12, 13):
+                            held_12_13.add(extra.key_number)
+                            last_12_13_time = time.monotonic()
+                    elif extra.released and extra.key_number in (12, 13):
+                        held_12_13.discard(extra.key_number)
+                        last_12_13_time = time.monotonic()
+        elif event.released and event.key_number in (12, 13):
+            held_12_13.discard(event.key_number)
+            last_12_13_time = time.monotonic()
+
+    now = time.monotonic()
+    if (
+        12 in pressed_keys
+        or 13 in pressed_keys
+        or len(held_12_13) > 0
+        or (now - last_12_13_time < 0.4)
+        or (0 in pressed_keys and 8 in pressed_keys)
+    ):
+        pressed_keys.discard(0)
+        pressed_keys.discard(8)
+
+    for key_num in pressed_keys:
+        k = key_num + 9
+        print("Raw key:", key_num, "Mapped SW key:", k)
 
         if Freeplay:
-            if event.key_number == 2:
+            if key_num == 2:
                 if not iswav0Playing:
                     L[5].value = True
                     startTimes[9] = currentTime
-            elif event.key_number == 0:
+                    iswav0Playing = True
+                    nWav0 = currentTime
+            elif key_num == 0:
                 if not iswav1Playing:
                     L[0].value = True
                     startTimes[10] = currentTime
-            elif event.key_number == 4:
+                    iswav1Playing = True
+                    nWav1 = currentTime
+            elif key_num == 4:
                 if not iswav2Playing:
                     L[6].value = True
                     startTimes[11] = currentTime
-            elif event.key_number == 5:
+                    iswav2Playing = True
+                    nWav2 = currentTime
+            elif key_num == 5:
                 if not iswav3Playing:
                     L[1].value = True
                     startTimes[12] = currentTime
-            elif event.key_number == 10:
+                    iswav3Playing = True
+                    nWav3 = currentTime
+            elif key_num == 10:
                 if not iswav4Playing:
                     L[7].value = True
                     startTimes[13] = currentTime
-            elif event.key_number == 9:
+                    iswav4Playing = True
+                    nWav4 = currentTime
+            elif key_num == 9:
                 if not iswav5Playing:
                     L[2].value = True
                     startTimes[14] = currentTime
-            elif event.key_number == 12:
+                    iswav5Playing = True
+                    nWav5 = currentTime
+            elif key_num == 12:
                 if not iswav6Playing:
                     L[8].value = True
                     startTimes[15] = currentTime
-            elif event.key_number == 14:
+                    iswav6Playing = True
+                    nWav6 = currentTime
+            elif key_num == 14:
                 if not iswav7Playing:
                     L[3].value = True
                     startTimes[16] = currentTime
-
-            elif event.key_number == 3:
-                if not iswav0Playing:
-                    startTimes[17] = currentTime
-                    dt = max(0.001, startTimes[17] - startTimes[9])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav0)
-                    L[5].value = True
-                    iswav0Playing = True
-                    nWav0 = currentTime
-            elif event.key_number == 1:
-                if not iswav1Playing:
-                    startTimes[18] = currentTime
-                    dt = max(0.001, startTimes[18] - startTimes[10])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav1)
-                    L[0].value = True
-                    iswav1Playing = True
-                    nWav1 = currentTime
-            elif event.key_number == 7:
-                if not iswav2Playing:
-                    startTimes[19] = currentTime
-                    dt = max(0.001, startTimes[19] - startTimes[11])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav2)
-                    L[6].value = True
-                    iswav2Playing = True
-                    nWav2 = currentTime
-            elif event.key_number == 6:
-                if not iswav3Playing:
-                    startTimes[20] = currentTime
-                    dt = max(0.001, startTimes[20] - startTimes[12])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav3)
-                    L[1].value = True
-                    iswav3Playing = True
-                    nWav3 = currentTime
-            elif event.key_number == 11:
-                if not iswav4Playing:
-                    startTimes[21] = currentTime
-                    dt = max(0.001, startTimes[21] - startTimes[13])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav4)
-                    L[7].value = True
-                    iswav4Playing = True
-                    nWav4 = currentTime
-            elif event.key_number == 8:
-                if not iswav5Playing:
-                    startTimes[22] = currentTime
-                    dt = max(0.001, startTimes[22] - startTimes[14])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav5)
-                    L[2].value = True
-                    iswav5Playing = True
-                    nWav5 = currentTime
-            elif event.key_number == 13:
-                if not iswav6Playing:
-                    startTimes[23] = currentTime
-                    dt = max(0.001, startTimes[23] - startTimes[15])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav6)
-                    L[8].value = True
-                    iswav6Playing = True
-                    nWav6 = currentTime
-            elif event.key_number == 15:
-                if not iswav7Playing:
-                    startTimes[24] = currentTime
-                    dt = max(0.001, startTimes[24] - startTimes[16])
-                    VelVolum = min(1.0, max(0.0, volume / dt))
-                    mixer.voice[0].level = VelVolum
-                    if AUDIO_READY:
-                        mixer.voice[0].play(wav7)
-                    L[3].value = True
                     iswav7Playing = True
                     nWav7 = currentTime
+
+            elif key_num == 3:
+                startTimes[17] = currentTime
+                dt = max(0.001, startTimes[17] - startTimes[9])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav0)
+                L[5].value = True
+                iswav0Playing = True
+                nWav0 = currentTime
+            elif key_num == 1:
+                startTimes[18] = currentTime
+                dt = max(0.001, startTimes[18] - startTimes[10])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav1)
+                L[0].value = True
+                iswav1Playing = True
+                nWav1 = currentTime
+            elif key_num == 7:
+                startTimes[19] = currentTime
+                dt = max(0.001, startTimes[19] - startTimes[11])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav2)
+                L[6].value = True
+                iswav2Playing = True
+                nWav2 = currentTime
+            elif key_num == 6:
+                startTimes[20] = currentTime
+                dt = max(0.001, startTimes[20] - startTimes[12])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav3)
+                L[1].value = True
+                iswav3Playing = True
+                nWav3 = currentTime
+            elif key_num == 11:
+                startTimes[21] = currentTime
+                dt = max(0.001, startTimes[21] - startTimes[13])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav4)
+                L[7].value = True
+                iswav4Playing = True
+                nWav4 = currentTime
+            elif key_num == 8:
+                startTimes[22] = currentTime
+                dt = max(0.001, startTimes[22] - startTimes[14])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav5)
+                L[2].value = True
+                iswav5Playing = True
+                nWav5 = currentTime
+            elif key_num == 13:
+                startTimes[23] = currentTime
+                dt = max(0.001, startTimes[23] - startTimes[15])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav6)
+                L[8].value = True
+                iswav6Playing = True
+                nWav6 = currentTime
+            elif key_num == 15:
+                startTimes[24] = currentTime
+                dt = max(0.001, startTimes[24] - startTimes[16])
+                VelVolum = min(1.0, max(0.0, volume / dt))
+                mixer.voice[0].level = VelVolum
+                if AUDIO_READY:
+                    mixer.voice[0].play(wav7)
+                L[3].value = True
+                iswav7Playing = True
+                nWav7 = currentTime
 
     if iswav0Playing and (currentTime - nWav0 >= playingTime):
         mixer.voice[0].stop()
@@ -341,4 +392,3 @@ while True:
         mixer.voice[0].stop()
         L[3].value = False
         iswav7Playing = False
-
