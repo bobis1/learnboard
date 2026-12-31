@@ -38,7 +38,7 @@ I forgot to record about 1 hour of me debugging the firmware further and solderi
 
 
 NOTE ABOUT TIME: I spent like an hour without recording it just subtract 1 hour if that doesn't work out.
-**Total Time spent 2.5833**
+**Total Time spent 2.5833 hours**
 
 -Recording Links
 https://lapse.hackclub.com/timelapse/lLlq9djmOrmk
@@ -52,7 +52,7 @@ https://lapse.hackclub.com/timelapse/WORHV82KfiZ2
 One of the switches was registering 2 extra inputs. SW13 and SW14 were both registering 0 and 8. I did abunch of continuty testing with all of the diodes compared to the pins of the raspberry pi to check if there was a short between that and the colums. That was dumb on third thought. I ended up trying to use AI to help debug. I went in alot of circles with that. It was not the best idea. However, I did end up testing all of the diodes to make sure that all of the diodes were the correct way and the diodes were not broken. I also ended up replacing many of the smaller ones to use larger ones instead ![Large diode badly soldered above the switch row](JournalPictures/Photos-1-001/2026-12-30_pcb-bodged-diode-near-encoder-closeup.jpg). As you can probably tell. This project is going down in all of the wronb ways and I hate it. My next steps wil be to get it working on a MIDI controller. I am not sure if the functionality do the original learnboard thing will work considering there are two pairs of buttons that seem to be broken.
 
 
-**Total Time spent: 1.95**
+**Total Time spent: 1.95 hours**
 -Recording Links
 https://lapse.hackclub.com/timelapse/ksWjMk2cVqb_
 https://lapse.hackclub.com/timelapse/RvV8EjFLChDN
@@ -64,7 +64,7 @@ Ok so I tested out the actual MIDI part of the keyboard and it kinda worked. SW9
 
 I forgot to lapse this part. so just don't count the time here ig.
 
-**Total Time spent: 0**
+**Total Time spent: 0 hours**
 
 # Dec 26: Got the build.
 There were several changes that needed to happen with the case. I positioned the opening in the wrong place because I forgot I used the header pins and the usb port ended up being mispositioned. Before that I tried to solder heading pins before deciding to just change the case  I also found out that one of the keys still doesn't really work. I also needed to increase the hight of the bottom case. The top needs to be abit higher. I could not figure out why one of the switch pairs does not work. I also think I wired the potentiometer wrong. If I make a V2 of this I will have to properly design this first(I have a suspicion it is an issue with grounding/I probably accidencally cut a trace that I couldn't notice or something). The top for the rotary encoder also needed to be taller. Here is a picture of what the build looks like right now. ![Finished Learnboard in its white 3D printed case](JournalPictures/Photos-1-001/2026-12-30_finished-learnboard-in-white-case.jpg). The main difference is the case. I regret making the case so box like. I am not really as sure exacly how to go about doing that while still making it functional(Functional as in it is still practical to use.).
@@ -75,4 +75,4 @@ https://lapse.hackclub.com/timelapse/gT1oZASS1rSW
 
 
 For the total time I am including time I did not lapse. If this is an issue then 0.183333333 is the hours that are left
-**Total Time spent: 0.5**
+**Total Time spent: 0.5 hours**
