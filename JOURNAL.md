@@ -38,7 +38,7 @@ I forgot to record about 1 hour of me debugging the firmware further and solderi
 
 
 NOTE ABOUT TIME: I spent like an hour without recording it just subtract 1 hour if that doesn't work out.
-**Total Time spent 2.5833 hours**
+**Total Time spent: 2.5833 hours**
 
 -Recording Links
 https://lapse.hackclub.com/timelapse/lLlq9djmOrmk
