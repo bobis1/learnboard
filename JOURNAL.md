@@ -34,7 +34,7 @@ https://lapse.hackclub.com/timelapse/R-7RvlI27MGb
 
 # Nov 23: Testing and Bodging
 At first I thought that there might be an issue with how I soldered some of the switches. That was part of the issue. I also found out that I connected some of the traces incorrectly to the diodes. 
-I forgot to record about 1 hour of me debugging the firmware further and soldering on the PC1500 chip and bodging  wires onto the PCB. I went through with an AI to see any logic errors that I would not have noticed. Now when I hit a key there is a Raw key output when I hit a key. I found out that on SW1 and SW9 there was a short where the button was not routed through a diode but instead there was a wire there. I also managed improve the keys for the learnboard so that the keys have a keyboard switch part along side a bar to link them together. I also found out that the way I mapped my keys was completely wrong. I will figure out what the actual key pairs are. I will also have to find a way to have smaller audio files on the board itself. BODGED BOARD IMAGE HERE. I think that I want to use proceeedurally generated chip music. It would be incredibly interesting.
+I forgot to record about 1 hour of me debugging the firmware further and soldering on the PC1500 chip and bodging  wires onto the PCB. I went through with an AI to see any logic errors that I would not have noticed. Now when I hit a key there is a Raw key output when I hit a key. I found out that on SW1 and SW9 there was a short where the button was not routed through a diode but instead there was a wire there. I also managed improve the keys for the learnboard so that the keys have a keyboard switch part along side a bar to link them together. I also found out that the way I mapped my keys was completely wrong. I will figure out what the actual key pairs are. I will also have to find a way to have smaller audio files on the board itself. ![Bodged Learnboard PCB plugged in and tested with a multimeter](JournalPictures/Photos-1-001/2026-11-24_pcb-plugged-in-testing-with-multiple-lights.jpg.jpg). I think that I want to use proceeedurally generated chip music. It would be incredibly interesting.
 
 
 NOTE ABOUT TIME: I spent like an hour without recording it just subtract 1 hour if that doesn't work out.
@@ -47,3 +47,32 @@ https://lapse.hackclub.com/timelapse/4BCUUQA60GxU
 https://lapse.hackclub.com/timelapse/WORHV82KfiZ2
 
 
+# Nov 30: SW14+13 done
+
+One of the switches was registering 2 extra inputs. SW13 and SW14 were both registering 0 and 8. I did abunch of continuty testing with all of the diodes compared to the pins of the raspberry pi to check if there was a short between that and the colums. That was dumb on third thought. I ended up trying to use AI to help debug. I went in alot of circles with that. It was not the best idea. However, I did end up testing all of the diodes to make sure that all of the diodes were the correct way and the diodes were not broken. I also ended up replacing many of the smaller ones to use larger ones instead ![Large diode badly soldered above the switch row](JournalPictures/Photos-1-001/2026-12-30_pcb-bodged-diode-near-encoder-closeup.jpg). As you can probably tell. This project is going down in all of the wronb ways and I hate it. My next steps wil be to get it working on a MIDI controller. I am not sure if the functionality do the original learnboard thing will work considering there are two pairs of buttons that seem to be broken.
+
+
+**Total Time spent: 1.95**
+-Recording Links
+https://lapse.hackclub.com/timelapse/ksWjMk2cVqb_
+https://lapse.hackclub.com/timelapse/RvV8EjFLChDN
+
+
+# Dec 20: Got the MIDI part working
+
+Ok so I tested out the actual MIDI part of the keyboard and it kinda worked. SW9 and SW13 were having issues as usual. I really am not completely sure how Im going to solve it. I still have my doubts about how all of this is going to end up working. The current case will have to change for sure though. I need to make the openings much larger than what they are currently. Later, I didn't finish this devlog before I got the cad for the new top case done. It is done now. I am currently printing the bottom part of it. I need to now adjust the firmware to allow me to light the keys up at specific times. The problem is that the buttons are not the most consistent with when the activate. INSERT PICTURE OF TOP CASE
+
+I forgot to lapse this part. so just don't count the time here ig.
+
+**Total Time spent: n/a**
+
+# Dec 26: Got the build.
+There were several changes that needed to happen with the case. I positioned the opening in the wrong place because I forgot I used the header pins and the usb port ended up being mispositioned. Before that I tried to solder heading pins before deciding to just change the case  I also found out that one of the keys still doesn't really work. I also needed to increase the hight of the bottom case. The top needs to be abit higher. I could not figure out why one of the switch pairs does not work. I also think I wired the potentiometer wrong. If I make a V2 of this I will have to properly design this first(I have a suspicion it is an issue with grounding/I probably accidencally cut a trace that I couldn't notice or something). The top for the rotary encoder also needed to be taller. Here is a picture of what the build looks like right now. ![Finished Learnboard in its white 3D printed case](JournalPictures/Photos-1-001/2026-12-30_finished-learnboard-in-white-case.jpg). I regret making the case so box like. I am not really as sure exacly how to go about doing that while still making it functional(Functional as in it is still practical to use.).
+
+recording links:
+https://lapse.hackclub.com/timelapse/gT1oZASS1rSW
+
+
+
+For the total time I am including time I did not lapse. If this is an issue then 0.183333333 is the hours that are left
+**Total Time spent: 0.5**

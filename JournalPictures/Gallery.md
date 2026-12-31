@@ -1,0 +1,31 @@
+# Gallery
+
+![Burnt spot on the PCB near D3](32859.jpg)
+![PCB after the first soldering, top view](32862.jpg)
+![Raspberry Pi Pico soldered to the PCB](32863.jpg)
+![Large diode on bent legs above the switches, side view](Screenshot%202026-09-02%20at%208.49.35%E2%80%AFPM.png)
+![Bodge wires taped to the back of the PCB](Bodge.jpg)
+![Larger diode with bent legs near the rotary encoder](Diode.jpg)
+![KiCad PCB layout with SW9 overlapping the D9 and D13 footprints](Screenshot%202026-11-07%20at%2010.35.19%E2%80%AFPM.png)
+![Finished Learnboard in its white case](LearnboardCase.jpg)
+
+## Photos-1-001
+
+![PCB close-up with Learnboard](Photos-1-001/2026-08-11_pcb-closeup-logo-encoder-switches.jpg)
+![Second PCB close-up with Learnboard](Photos-1-001/2026-08-11_pcb-closeup-logo-encoder-switches_2.jpg)
+![PCB with Pico and messy resistors, close-up](Photos-1-001/2026-09-02_pico-and-messy-resistors-closeup.jpg)
+![Full PCB after the first solder](Photos-1-001/2026-09-02_first-solder-full-pcb.jpg)
+![PCB top view after the first solder](Photos-1-001/2026-09-02_first-solder-pcb-top-view.jpg)
+![Large diode close-up](Photos-1-001/2026-09-02_large-diode-closeup.jpg)
+![Learnboard logo close-up](Photos-1-001/2026-09-28_pcb-learnboard-logo-closeup.jpg)
+![Top down](Photos-1-001/2026-11-07_pcb-diodes-soldered-with-pliers.jpg)
+![PCB assembly top view](Photos-1-001/2026-11-07_pcb-assembly-top-view.jpg)
+![PCB with black case](Photos-1-001/2026-11-07_pcb-w-black-case.jpg)
+![PCB with LEDs lit](Photos-1-001/2026-11-16_pcb-leds-lit-in-hand.jpg)
+![PCB with LEDs lit2](Photos-1-001/2026-11-16_testing-red-leds-with-multimeter.jpg)
+![PCB plugged in, testing with multiple lights](Photos-1-001/2026-11-24_pcb-plugged-in-testing-with-multiple-lights.jpg)
+![PCB plugged in with two keys circled](Photos-1-001/2026-11-24_pcb-plugged-in-two-keys-circled.jpg)
+![Key bars installed halfway](Photos-1-001/2026-11-30_pcb-key-bars-installed-halfway.jpg)
+![All key bars installed](Photos-1-001/2026-12-06_pcb-all-key-bars-installed.jpg)
+![Finished Learnboard in its white 3D printed top case](Photos-1-001/2026-12-30_finished-learnboard-in-white-case.jpg)
+![Bodged diode close-up](Photos-1-001/2026-12-30_pcb-bodged-diode-near-encoder-closeup.jpg)

@@ -28,13 +28,28 @@ You can get the firmwware from the firmware folder of the repo. For this you can
 To assemble the learnboard you must first 3d print the case along with it's connectors. You need to print both parts of Case.step and caseTop.step. You need to print 2 Connector.step parts and 2 ConnectorWedge.step parts(This is if you are using printed connectors to connect the top and bottom of the case). You need 4 prints of teh PrintConnector.step file. When you have these printed slot the PrintConnectors into their respective bowtie slots in the cases.
 ![image](ReadmeAssets/bowtiehole.png)(Looks like this). If you are using the printed connectors slot the Connector.step results into the two holes on the cases.Then put the wedge up the fork of the connector.
 
+## Demo Video
+[![Garage band only](Videos/demo.png)](Videos/demoFromMac.mov)
+This is the one with the full case
+[![Garage band + physical](Videos/demo.png)](Videos/2026-12-30_demo-finished-learnboard-garage-band.mp4)
+This just shows the pcb
+[![Garage band + physical](Videos/demo.png)](Videos/2026-12-16_demo-playing-learnboard-with-garage.mp4)
+[![Top view](Videos/demo.png)](Videos/2026-12-30_demo-finished-learnboard-top-view.mp4)
 
+## Gallery
+You can look at the gallery of random images [here](JournalPictures/Gallery.md)
 
 ## Case
 ![image](ReadmeAssets/onshape.png)
 The case can be printed in several pieces. To hold the case pieces that are printed seperately there are "bowtie" connectors to connect these. The connector for the case top and the case bottom can be printed however a machine screw can also be used for that purpose. The .step files will be in the CAD folder. When printing I split the case into four parts. Two of the parts are in the Case.step file and the other two are in the caseTop.step file
 Here is the link to the onshape.
 https://cad.onshape.com/documents/c06ae8a09bf7d6a8ae56adf7/w/ad5690a7cddb318995ea60e9/e/03d033c41fe9f6e94a9a3737
+
+
+## Lessions
+Check the schematics for any issues before doing the pcb portion.
+Update the onshape to be accurate to the physical thing.
+Use ground planes.
 
 
 ## BOM
